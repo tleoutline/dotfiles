@@ -35,7 +35,7 @@ yayrm() {
       --bind "pgup:preview-half-page-up"
       --bind "pgdn:preview-half-page-down"
     )
-    yay -Qq | fzf -q "$1" -m --preview 'yay -Qii {1}' \
+    yay -Qq | fzf -q "$1" -m --preview 'yay -Qii {1} ; echo package contents: ; yay -Ql {1} | awk '\''/[^/]$/ {print $2}'\' \
       ${fzf_args} \
       | xargs -ro yay -Rns
 }

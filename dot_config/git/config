@@ -19,7 +19,7 @@
 	insteadOf = http://forgejo.beeyard.cc/
 	insteadOf = https://forgejo.beeyard.cc/
 [filter "ageencrypt"]
-	smudge = age -d -i ~/.config/age/key.txt -
+	smudge = ~/.config/git/scripts/git_decrypt_age
 	clean = ~/.config/git/scripts/git_filter_age_clean %f
 	required = true
 [diff "ageencrypt"]
@@ -27,6 +27,6 @@
 	textconv = cat
 
 [diff "chezmoi-age"]
-	textconv = age -d -i ~/.config/age/key.txt
+	textconv = ~/.config/git/scripts/git_decrypt_age
 [safe]
 	directory = /mnt/c/Users/tleou/Project/Honeybill

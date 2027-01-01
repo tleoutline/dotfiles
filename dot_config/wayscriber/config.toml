@@ -1,0 +1,149 @@
+config_revision = 3
+
+[drawing]
+default_color = [
+    203,
+    166,
+    247,
+]
+font_cycle = [
+    "Leelawadee UI",
+    "Sans",
+    "Monospace",
+    "Serif",
+]
+
+[[drawing.quick_colors]]
+label = "Red"
+color = [
+    243,
+    139,
+    168,
+]
+
+[[drawing.quick_colors]]
+label = "Green"
+color = [
+    166,
+    227,
+    161,
+]
+
+[[drawing.quick_colors]]
+label = "Blue"
+color = [
+    137,
+    180,
+    250,
+]
+
+[[drawing.quick_colors]]
+label = "Yellow"
+color = [
+    249,
+    226,
+    175,
+]
+
+[[drawing.quick_colors]]
+label = "Orange"
+color = [
+    250,
+    179,
+    135,
+]
+
+[[drawing.quick_colors]]
+label = "Pink"
+color = [
+    245,
+    194,
+    231,
+]
+
+[[drawing.quick_colors]]
+label = "Mauve"
+color = "#CBA6F7"
+
+[[drawing.quick_colors]]
+label = "White"
+color = [
+    205,
+    214,
+    244,
+]
+
+[[drawing.quick_colors]]
+label = "Black"
+color = [
+    17,
+    17,
+    27,
+]
+
+[laser]
+color = [
+    0.796078431372549,
+    0.6509803921568628,
+    0.9686274509803922,
+    1.0,
+]
+width = 3.0
+
+[boards]
+max_count = 9
+auto_create = true
+show_board_badge = true
+pan_enabled = true
+show_pan_badge = true
+persist_customizations = true
+default_board = "transparent"
+
+[[boards.items]]
+id = "transparent"
+name = "Overlay"
+background = "transparent"
+auto_adjust_pen = false
+persist = true
+pinned = false
+
+[boards.items.grid]
+kind = "none"
+spacing = 40
+
+[[boards.items]]
+id = "whiteboard"
+name = "Whiteboard"
+background = [
+    0.992,
+    0.992,
+    0.992,
+]
+auto_adjust_pen = true
+persist = true
+pinned = false
+
+[boards.items.grid]
+kind = "isometric-dots"
+spacing = 40
+
+[[boards.items]]
+id = "blackboard"
+name = "Blackboard"
+background = [
+    0.06666666666666667,
+    0.06666666666666667,
+    0.10588235294117647,
+]
+default_pen_color = [
+    0.803921568627451,
+    0.8392156862745098,
+    0.9568627450980393,
+]
+auto_adjust_pen = true
+persist = true
+pinned = false
+
+[boards.items.grid]
+kind = "isometric-dots"
+spacing = 40

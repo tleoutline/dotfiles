@@ -1,11 +1,10 @@
 @import "catppuccin-mocha.css";
-@define-color module-bg-color @base;
 
 * {
   /* `otf-font-awesome` is required to be installed for icons */
   font-family:
-    "JetbrainsMono Nerd Font Propo", Helvetica, FontAwesome, Roboto, Arial,
-    sans-serif;
+    "Google Sans", "JetbrainsMono Nerd Font Propo", Helvetica, FontAwesome,
+    Roboto, Arial, sans-serif;
   font-size: 14px;
   /* animation-timing-function: steps(12); */
 }
@@ -20,8 +19,9 @@ tooltip {
 }
 
 window#waybar {
+  padding: 0 8px;
   background-color: transparent;
-  color: #ffffff;
+  color: @text;
   transition-property: background-color;
   transition-duration: 0.5s;
 }
@@ -53,11 +53,22 @@ button:hover {
   /* box-shadow: inset 0 -3px #ffffff; */
 }
 
+.module {
+  min-width: 16px;
+  margin: 0 2px;
+  padding: 0 8px;
+  border-radius: 16px;
+  background-color: rgba(31, 31, 47, 0.9);
+  color: @text;
+
+  transition-property: background-color, color;
+  transition-duration: 0.2s;
+}
+
 #workspaces {
-  margin: 0 8px;
+  /* margin-right: 8px; */
   padding: 0;
   border-radius: 16px;
-  background-color: @base;
 }
 
 #workspaces button {
@@ -87,22 +98,16 @@ button:hover {
   background-color: @red;
 }
 
-.module {
-  min-width: 16px;
-  margin: 0 2px;
-  padding: 0 8px;
-  border-radius: 16px;
-  background-color: @module-bg-color;
-  color: @text;
-
-  transition-property: background-color, color;
-  transition-duration: 0.2s;
+#submap {
+  color: @base;
+  background-color: @accent;
 }
 
 #window {
   /* min-width: 48px; */
+  font-size: 12px;
   margin: 0;
-  padding: 0 16px;
+  /* padding: 0 16px; */
 }
 
 window#waybar.empty #window {
@@ -138,11 +143,39 @@ window#waybar.empty #window {
 
 #clock {
   padding: 0 16px;
+  font-weight: 500;
+}
+
+#custom-waybar-media {
+  font-size: 12px;
+}
+
+#custom-swaync.notification {
+  color: @lavender;
+}
+#custom-swaync:hover {
+  color: @accent;
+}
+
+#custom-quickshell.hidden {
+  background-color: @accent;
+  color: @base;
+}
+
+#custom-quickshell:hover {
+  color: @accent;
+}
+#custom-quickshell.hidden:hover {
+  color: @surface2;
 }
 
 #custom-close:hover,
 #custom-logout:hover {
   color: @red;
+}
+
+#custom-walker:hover {
+  color: @blue;
 }
 
 #custom-media {
@@ -200,12 +233,26 @@ window#waybar.empty #window {
 
 #network {
   font-size: 12px;
-  padding: 0 16px;
+  padding: 0 8px;
   min-width: 180px;
 }
 
 #pulseaudio {
   padding: 0 16px;
+}
+
+#wireplumber {
+  padding: 0 12px;
+  margin: 0px 1px;
+}
+
+#wireplumber.muted {
+  color: @base;
+  background: @red;
+}
+
+#wireplumber.sink.muted {
+  font-size: 18px;
 }
 
 #keyboard-state {

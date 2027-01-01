@@ -104,7 +104,7 @@ function GetEntries()
 	local entries = {}
 	local knownCons = getKnownConnections()
 
-	local h = io.popen([[ nmcli -g "SSID,SECURITY,SIGNAL" device wifi list | sed '/^:/d' ]])
+	local h = io.popen([[ nmcli -g "SSID,SECURITY,SIGNAL,BARS" device wifi list | sed '/^:/d' ]])
 	local currentConn = getCurrentConnection()
 	-- toggle wifi entry
 	local enabled = wifiIsEnabled()
@@ -123,10 +123,10 @@ function GetEntries()
 	})
 	if h then
 		for line in h:lines() do
-			local ssid, sec, signal = line:match("^([^:]+):([^:]+):([^:]+)$")
+			local ssid, sec, signal, bars = line:match("^([^:]+):([^:]+):([^:]+):([^:]+)$")
 			if ssid then
 				local e = {
-					Text = ssid,
+					Text = bars .. " " .. ssid,
 					Subtext = "Strength: " .. signal .. " | Security: " .. sec,
 					Value = ssid,
 					State = {},

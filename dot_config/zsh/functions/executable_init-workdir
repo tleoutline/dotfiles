@@ -45,7 +45,7 @@ if [ -f "$CURR_DIR/.env" ]; then
   done < "$CURR_DIR/.env"
 fi
 
-# Unset functions defined in utils.sh by grabbing their names with grep
+# Unset functions and aliases defined in utils.sh by grabbing their names with grep
 if [ -f "$CURR_DIR/scripts/utils.sh" ]; then
   for func in $(grep -oE '^[a-zA-Z0-9_:-]+\s*\(\)' "$CURR_DIR/scripts/utils.sh" | sed 's/[[:space:]]*()//'); do
     unset -f "$func"
@@ -62,23 +62,23 @@ if git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
 .env
 EOF
     # Securely append age public key to .sops.yaml
-    AGE_KEY_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/age/key.txt"
-    if [ -f "$AGE_KEY_FILE" ]; then
+    AGE_RECIPIENT_FILE="${AGE_RECIPIENT_FILE:-$HOME/.config/age/recipients.txt}"
+    AGE_IDENTITY_FILE="${AGE_IDENTITY_FILE:-$HOME/.config/age/key.txt}"
+    if [ -f "$AGE_RECIPIENT_FILE" ]; then
+        PUB_KEY=$(cat $AGE_RECIPIENT_FILE)
+    elif [ -f "$AGE_IDENTITY_FILE" ]; then
         # Extract public key line, then grab the key itself
-        PUB_KEY=$(grep '^# public key:' "$AGE_KEY_FILE" | cut -d ' ' -f 4)
-        
-        if [ -n "$PUB_KEY" ]; then
+        PUB_KEY=$(grep '^# public key:' "$AGE_IDENTITY_FILE" | cut -d ' ' -f 4)
+    fi
+
+    if [ -n "$PUB_KEY" ]; then
             cat << EOF >> .sops.yaml
 creation_rules:
-    - age: '$PUB_KEY'
+    - path_regex: \.env$
+      age: '$PUB_KEY'
 EOF
-            echo "Added age key to .sops.yaml"
-        else
-            echo "Error: Could not extract public key from $AGE_KEY_FILE"
-        fi
+        echo "Added age key to .sops.yaml"
     else
-        echo "Error: Age key file not found at $AGE_KEY_FILE"
+        echo "Error: Could not extract public key from $AGE_IDENTITY_FILE"
     fi
 fi
-
-

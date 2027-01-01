@@ -1,23 +1,22 @@
-local rotate_waypaper = function()
-	hl.dispatch(hl.dsp.exec_cmd("waypaper --random"))
-	hl.dispatch(hl.dsp.exec_cmd("pkill -USR2 hyprlock"))
-end
-
-local waypaper_timer = hl.timer(rotate_waypaper, { timeout = 60000, type = "repeat" })
-waypaper_timer:set_enabled(false)
-
 hl.on("hyprland.start", function()
+	hl.exec_cmd([[ lsusb | rg -e 'Logitech' && solaar --restart-on-wake-up -w hide -b solaar ]])
+	hl.exec_cmd("easyeffects --hide-window --service-mode")
 	hl.exec_cmd("waybar")
 	hl.exec_cmd("hypridle")
-	-- hl.exec_cmd("awww-daemon")
-	-- rotate_waypaper()
+	hl.exec_cmd("GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 swaync")
+	hl.exec_cmd("qs -c beebee -d")
+	hl.exec_cmd("kdeconnectd")
 
 	hl.exec_cmd("elephant")
 	hl.exec_cmd("walker --gapplication-service")
+	hl.exec_cmd("swappy --gapplication-service")
 
 	os.execute("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-	os.execute("sleep 0.1")
+	os.execute("sleep 0.2")
 	os.execute("systemctl --user start hyprland-session.target")
+	hl.exec_cmd([[ PIPEWIRE_NODE='easyeffects_sink' cava-bg on ]])
+	-- os.execute("sleep 0.2")
+	hl.exec_cmd("hyprctl output create headless TAB-S7")
 end)
 
 hl.on("hyprland.shutdown", function()

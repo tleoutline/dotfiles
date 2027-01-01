@@ -6,16 +6,17 @@ pcall(require, "rules")
 -- monitors
 --- @diagnostic disable-next-line: missing-fields
 hl.monitor({
-	output = "DP-3",
-	mode = "1980x1080@165",
+	output = "desc:Stargate Technology DP",
+	mode = "1920x1080@165.00Hz",
 	position = "auto",
 	scale = "auto",
 })
 hl.monitor({
 	output = "TAB-S7",
-	mode = "2560x1600@120",
+	mode = "2560x1600@120.00Hz",
 	position = "auto-left",
 	scale = "2",
+	disabled = true,
 })
 hl.monitor({
 	output = "",
@@ -27,7 +28,9 @@ hl.monitor({
 -- env vars
 hl.env("HYPRCURSOR_SIZE", 24)
 hl.env("HYPRCURSOR_THEME", "Catppuccin Mocha Lavender")
+hl.env("XCURSOR_THEME", "catppuccin-mocha-lavender-cursors")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 hl.config({
 	input = {
@@ -112,6 +115,14 @@ hl.config({
 
 	misc = {
 		animate_manual_resizes = false,
+		mouse_move_enables_dpms = false,
+		key_press_enables_dpms = true,
+		session_lock_xray = true,
+		middle_click_paste = false,
+
+		-- if enabled, windows will open on the workspace they were invoked on.
+		-- 0 - disabled, 1 - single-shot, 2 - persistent (all children too)
+		initial_workspace_tracking = 1,
 	},
 
 	xwayland = {
@@ -132,4 +143,16 @@ hl.animation({
 	speed = 3,
 	bezier = "default",
 	style = "popin",
+})
+hl.animation({
+	leaf = "fadeLayersIn",
+	enabled = true,
+	speed = 3,
+	bezier = "default",
+})
+hl.animation({
+	leaf = "fadeLayersOut",
+	enabled = true,
+	speed = 3,
+	bezier = "default",
 })

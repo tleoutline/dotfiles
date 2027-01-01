@@ -1,6 +1,8 @@
 #!/bin/bash
 
 iDIR="$HOME/.config/hypr/mako/icons"
+AUDIO_DIR="$HOME/.config/hypr/sounds"
+NOTI_STACK_TAG="string:x-canonical-private-synchronous:sys-audio-notify"
 noti_timeout="2000"
 
 # Get Volume
@@ -26,7 +28,7 @@ get_icon() {
 # Notify
 notify_user() {
 local vol=$(get_volume)
-	notify-send -h string:x-canonical-private-synchronous:sys-notify -h int:value:$vol -u low -t $noti_timeout -e -i "$(get_icon)" "Volume : $vol %"
+	notify-send -h $NOTI_STACK_TAG -h int:value:$vol -u low -t $noti_timeout -e -i "$(get_icon)" "Volume: $vol %"
 }
 
 # Increase Volume
@@ -42,20 +44,20 @@ dec_volume() {
 # Toggle Mute
 toggle_mute() {
 	if [ "$(pamixer --get-mute)" == "false" ]; then
-		# pamixer -m && notify-send -h string:x-canonical-private-synchronous:sys-notify -u low -i "$iDIR/volume-mute.png" "Volume Switched OFF"
-		pamixer -m && notify-send -h string:x-canonical-private-synchronous:sys-notify -u low -t $noti_timeout "Volume Switched OFF"
+		pamixer -m && notify-send -h $NOTI_STACK_TAG -e -u low -t $noti_timeout -i "$iDIR/volume-mute.png" "Muted"
 	elif [ "$(pamixer --get-mute)" == "true" ]; then
-		# pamixer -u && notify-send -h string:x-canonical-private-synchronous:sys-notify -u low -i "$(get_icon)" "Volume Switched ON"
-		pamixer -u && notify-send -h string:x-canonical-private-synchronous:sys-notify -u low -t $noti_timeout "Volume Switched ON"
+		pamixer -u && notify-send -h $NOTI_STACK_TAG -e -u low -t $noti_timeout -i $(get_icon) "Unmuted"
 	fi
 }
 
 # Toggle Mic
 toggle_mic() {
 	if [ "$(pamixer --default-source --get-mute)" == "false" ]; then
-		pamixer --default-source -m && notify-send -h string:x-canonical-private-synchronous:sys-notify -u low -t $noti_timeout -i "$iDIR/microphone-mute.png" "Microphone Switched OFF"
+		pamixer --default-source -m && notify-send -h $NOTI_STACK_TAG -e -u low -t $noti_timeout -i "$iDIR/microphone-mute.png" "Microphone Switched OFF"
+		pw-play "$AUDIO_DIR/mic-mute.wav" &
 	elif [ "$(pamixer --default-source --get-mute)" == "true" ]; then
-		pamixer -u --default-source u && notify-send -h string:x-canonical-private-synchronous:sys-notify -u low -t $noti_timeout -i "$iDIR/microphone.png" "Microphone Switched ON"
+		pamixer -u --default-source u && notify-send -h $NOTI_STACK_TAG -e -u low -t $noti_timeout -i "$iDIR/microphone.png" "Microphone Switched ON"
+		pw-play "$AUDIO_DIR/mic-unmute.wav" &
 	fi
 }
 # Get icons
@@ -74,7 +76,7 @@ get_mic_icon() {
 # Notify
 notify_mic_user() {
 	local vol=$(pamixer --default-source --get-volume)
-	notify-send -h string:x-canonical-private-synchronous:sys-notify -h int:value:$vol -u low -t $noti_timeout -i "$(get_mic_icon)" "Mic-Level : $vol %"
+	notify-send -h $NOTI_STACK_TAG -h int:value:$vol -u low -t $noti_timeout -i "$(get_mic_icon)" "Mic-Level: $vol %"
 }
 
 # Increase MIC Volume

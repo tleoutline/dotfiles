@@ -7,6 +7,8 @@ main() {
   -u low \
   -e \
   -t "2000" \
+  -n "org.xfce.settings.keyboard" \
+  "Input Layout" \
   "$curr_lang"
 }
 main

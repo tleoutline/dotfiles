@@ -1,25 +1,19 @@
 local mainMod = "SUPER"
 local scriptDir = "~/.config/hypr/scripts/"
+local assetDir = "~/.config/hypr/asset/"
+local discordClassRegex = "class:^([Dd]iscord|vesktop)$"
 
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
 hl.bind(mainMod .. " + W", hl.dsp.window.close())
 hl.bind("ALT + F4", hl.dsp.window.close())
-hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(scriptDir .. "logout_menu.sh"))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("thunar"))
-hl.bind(
-	mainMod .. " + V",
-	-- hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu --mesg=Clipboard | cliphist decode | wl-copy")
-	-- hl.dsp.exec_cmd(scriptDir .. "fuzzel-cliphist-image.sh")
-	hl.dsp.exec_cmd("walker -m clipboard")
-)
-hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd("SUDO_ASKPASS=" .. scriptDir .. "askpass-fuzzel walker "))
-hl.bind(
-	mainMod .. " + D",
-	hl.dsp.exec_cmd("SUDO_ASKPASS=" .. scriptDir .. "askpass-fuzzel walker -m runner --maxheight 200")
-)
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo("toggle")) --- pseudo window keeps its floating size when tiled
+hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(scriptDir .. "logout_menu.sh"), {
+	locked = true,
+})
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("dolphin"))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("walker -m clipboard"))
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.pseudo("toggle")) --- pseudo window keeps its floating size when tiled
 hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
-hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("walker -m windows"))
+hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("walker -m windows --minheight 50"))
 hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.window.pin({ action = "toggle" }))
 hl.bind(mainMod .. " + CTRL + SPACE", function()
@@ -31,28 +25,84 @@ hl.bind(mainMod .. " + CTRL + SPACE", function()
 	hl.dispatch(hl.dsp.focus({ window = focus }))
 end)
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -anf hex -s 2.5"))
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(scriptDir .. "ocr.sh"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(scriptDir .. "screenshot.sh --select"))
 hl.bind("PRINT", hl.dsp.exec_cmd(scriptDir .. "screenshot.sh --full"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t"))
 hl.bind("ALT + TAB", hl.dsp.window.cycle_next())
 hl.bind("ALT + SHIFT + TAB", hl.dsp.window.cycle_next())
-hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen("fullscreen", "toggle"))
-hl.bind("F11", hl.dsp.window.fullscreen("fullscreen", "toggle"))
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", actione = "toggle" }))
+-- hl.bind("F11", hl.dsp.window.fullscreen({ mode = "fullscreen", actione = "toggle" }))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(scriptDir .. "switch_lang.sh"))
+hl.bind("CTRL + SHIFT + ESCAPE", hl.dsp.exec_cmd("kitty btop"))
 
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("walker -m bluetooth"))
-hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("pavucontrol"))
-hl.bind(mainMod .. " + CTRL + SHIFT + A", hl.dsp.exec_cmd("walker -m wireplumber"))
-hl.bind("CTRL + SHIFT + ALT + XF86Launch7", hl.dsp.pass({ window = "class:^(discord)$" }))
-hl.bind("CTRL + SHIFT + ALT + XF86Launch8", hl.dsp.pass({ window = "class:^(discord)$" }))
-hl.bind("CTRL + SHIFT + ALT + XF86Launch9", hl.dsp.exec_cmd(scriptDir .. "volume.sh --toggle-mic"))
+-- hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd("SUDO_ASKPASS=" .. scriptDir .. "askpass-fuzzel walker "))
+hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd("walker"))
+hl.bind(
+	mainMod .. " + D",
+	hl.dsp.exec_cmd("SUDO_ASKPASS=" .. scriptDir .. "askpass-fuzzel walker -m runner --maxheight 200")
+)
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("walker -m bluetooth --minheight 50"))
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("walker -m menus:wifi --minheight 50"))
+hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("pwvucontrol"))
+hl.bind(mainMod .. " + CTRL + SHIFT + A", hl.dsp.exec_cmd("walker -m wireplumber --minheight 50"))
+
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("wayscriber --daemon-toggle"))
+-- hl.bind(mainMod .. " + F2", hl.dsp.global("wayscriber:toggle-overlay"))
+hl.bind("F6", function()
+	local wayscriber_active = hl.get_layers({ namespace = "wayscriber" })
+	if next(wayscriber_active) ~= nil then
+		hl.dispatch(hl.dsp.exec_cmd("wayscriber --light-toggle"))
+		return { ok = true }
+	else
+		return { ok = false }
+	end
+end, { auto_consuming = true })
+-- GPU screen recorder keybind
+hl.bind(mainMod .. " + F10", hl.dsp.exec_cmd(scriptDir .. "gsr-util.zsh --save-replay"))
+hl.bind(mainMod .. " + SHIFT + F10", hl.dsp.exec_cmd(scriptDir .. "gsr-util.zsh -i"))
+hl.bind(mainMod .. " + F11", hl.dsp.exec_cmd(scriptDir .. "gsr-util.zsh --start-stop-replay"))
+
+hl.bind(
+	"XF86Launch7",
+	hl.dsp.send_shortcut({
+		mods = "CTRL+SHIFT",
+		key = "M",
+		window = discordClassRegex,
+	}),
+	{
+		ignore_mods = true,
+		description = "mute discord",
+	}
+)
+hl.bind(
+	"XF86Launch8",
+	hl.dsp.send_shortcut({
+		mods = "CTRL+SHIFT",
+		key = "D",
+		window = discordClassRegex,
+	}),
+	{
+		ignore_mods = true,
+		description = "deafen discord",
+	}
+)
+hl.bind(
+	"XF86Launch9",
+	hl.dsp.exec_cmd(scriptDir .. "volume.sh --toggle-mic"),
+	{ ignore_mods = true, description = "toggle microphone" }
+)
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 10%-"))
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set +10%"))
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(scriptDir .. "volume.sh --inc"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(scriptDir .. "volume.sh --dec"), { locked = true, repeating = true })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"))
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"))
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd(scriptDir .. "volume.sh --toggle"))
 
 hl.bind(mainMod .. " + G", hl.dsp.group.toggle())
-hl.bind(mainMod .. " + SHIFT + G", hl.dsp.group.lock_active())
+hl.bind(mainMod .. " + SHIFT + G", hl.dsp.group.lock())
 hl.bind(mainMod .. " + semicolon", hl.dsp.window.move({ out_of_group = true }))
 hl.bind(mainMod .. " + bracketleft", hl.dsp.group.next())
 hl.bind(mainMod .. " + bracketright", hl.dsp.group.prev())
@@ -103,9 +153,9 @@ hl.bind(mainMod .. " + SHIFT + bracketleft", hl.dsp.window.move({ workspace = "r
 
 -- Scroll through workspaces
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
-hl.bind(mainMod .. " + bracketleft", hl.dsp.focus({ workspace = "e-1" }))
+-- hl.bind(mainMod .. " + bracketleft", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + bracketright", hl.dsp.focus({ workspace = "e+1" }))
+-- hl.bind(mainMod .. " + bracketright", hl.dsp.focus({ workspace = "e+1" }))
 
 -- Mouse bindings
 -- left click drag to move
@@ -120,22 +170,33 @@ hl.bind(
 	}),
 	{ mouse = true }
 )
-
-hl.bind(mainMod .. " + R", hl.dsp.submap("resize"))
-
+pcall(require, "keybinds-resize-utils")
+hl.bind(mainMod .. " + R", function()
+	hl.dispatch(hl.dsp.submap("resize"))
+	hl.dispatch(
+		hl.dsp.exec_cmd(
+			[[notify-send -h "string:x-canonical-private-synchronous:hyprland-submap"]]
+				.. [[ -u low -t 2000 -e -a Hyprland -n ]]
+				.. assetDir
+				.. "Hyprland_Logo_Icon.svg"
+				.. [[ Submap resize ]]
+		)
+	)
+end)
 hl.define_submap("resize", function()
-	local resizeStep = 25
+	local step = 50
 	-- Set repeating binds for resizing the active window.
-	hl.bind("right", hl.dsp.window.resize({ x = resizeStep, y = 0, relative = true }), { repeating = true })
-	hl.bind("L", hl.dsp.window.resize({ x = resizeStep, y = 0, relative = true }), { repeating = true })
-	hl.bind("left", hl.dsp.window.resize({ x = -resizeStep, y = 0, relative = true }), { repeating = true })
-	hl.bind("H", hl.dsp.window.resize({ x = -resizeStep, y = 0, relative = true }), { repeating = true })
-	hl.bind("up", hl.dsp.window.resize({ x = 0, y = resizeStep, relative = true }), { repeating = true })
-	hl.bind("K", hl.dsp.window.resize({ x = 0, y = resizeStep, relative = true }), { repeating = true })
-	hl.bind("down", hl.dsp.window.resize({ x = 0, y = -resizeStep, relative = true }), { repeating = true })
-	hl.bind("J", hl.dsp.window.resize({ x = 0, y = -resizeStep, relative = true }), { repeating = true })
+	hl.bind("right", GetResizeDsp("right", step), { repeating = true })
+	hl.bind("L", GetResizeDsp("right", step), { repeating = true })
+	hl.bind("left", GetResizeDsp("left", step), { repeating = true })
+	hl.bind("H", GetResizeDsp("left", step), { repeating = true })
+	hl.bind("up", GetResizeDsp("up", step), { repeating = true })
+	hl.bind("K", GetResizeDsp("up", step), { repeating = true })
+	hl.bind("down", GetResizeDsp("down", step), { repeating = true })
+	hl.bind("J", GetResizeDsp("down", step), { repeating = true })
 
 	-- Use `reset` to go back to the global submap
 	hl.bind("escape", hl.dsp.submap("reset"))
 	hl.bind(mainMod .. " + R", hl.dsp.submap("reset"))
+	-- hl.bind("catchall", hl.dsp.submap("reset"))
 end)

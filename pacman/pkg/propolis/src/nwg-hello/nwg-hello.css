@@ -1,0 +1,104 @@
+/* @define-color text #cdd6f4; */
+/* Catppuccin Mocha */
+@define-color rosewater #f5e0dc;
+@define-color flamingo #f2cdcd;
+@define-color pink #f5c2e7;
+@define-color mauve #cba6f7;
+@define-color red #f38ba8;
+@define-color maroon #eba0ac;
+@define-color peach #fab387;
+@define-color yellow #f9e2af;
+@define-color green #a6e3a1;
+@define-color teal #94e2d5;
+@define-color sky #89dceb;
+@define-color sapphire #74c7ec;
+@define-color blue #89b4fa;
+@define-color lavender #b4befe;
+@define-color text #cdd6f4;
+@define-color subtext1 #bac2de;
+@define-color subtext0 #a6adc8;
+@define-color overlay2 #9399b2;
+@define-color overlay1 #7f849c;
+@define-color overlay0 #6c7086;
+@define-color surface2 #585b70;
+@define-color surface1 #45475a;
+@define-color surface0 #313244;
+@define-color base #1e1e2e;
+@define-color mantle #181825;
+@define-color crust #11111b;
+
+@define-color accent @mauve;
+
+window {
+  background-image: url("/etc/nwg-hello/wallpaper.jpg");
+  background-size: cover;
+}
+
+#form-wrapper {
+  color: @text;
+  background-color: rgba(17, 17, 28, 0.8);
+}
+
+entry {
+  color: @text;
+  background-color: rgba(30, 30, 46, 0.8);
+  border: 2px solid @accent;
+  border-radius: 36px;
+  padding: 12px 36px;
+}
+
+button {
+  color: @text;
+  background: rgba(24, 24, 37, 0.8) none;
+  border: 2px solid @accent;
+  border-radius: 36px;
+  padding: 12px 36px;
+}
+
+button:hover {
+  background-color: rgba(30, 30, 46, 0.8);
+}
+
+#power-button {
+  color: @text;
+  border-radius: 36px;
+  background: none;
+  border: none;
+}
+
+#power-button:hover {
+  background-color: rgba(147, 153, 178, 0.2);
+}
+
+#power-button:active {
+  background-color: rgba(147, 153, 178, 0.4);
+}
+
+#welcome-label {
+  color: @text;
+  font-size: 48px;
+}
+
+#clock-label {
+  color: @text;
+  font-family: monospace;
+  font-size: 30px;
+}
+
+#date-label {
+  color: @text;
+  font-size: 18px;
+}
+
+#form-label {
+  color: @text;
+}
+
+#form-combo {
+}
+
+#password-entry {
+}
+
+#login-button {
+}

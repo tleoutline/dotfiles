@@ -16,7 +16,7 @@ trap 'rm -f "$tmp_plain"' EXIT
 cat > "$tmp_plain"
 
 if ! git cat-file -e "HEAD:$path" &>/dev/null; then
-  age --encrypt -a -R "$recipient_file" "$tmp_plain"
+  age --encrypt -a -R "$recipient_file" "$tmp_plain" 2>/dev/null
   exit 0
 fi
 
@@ -33,4 +33,4 @@ if head_plain="$(age --decrypt -i "$new_key" "$head_cipher" 2>/dev/null)" ||
   fi
 fi
 
-age --encrypt -a -R "$recipient_file" "$tmp_plain"
+age --encrypt -a -R "$recipient_file" "$tmp_plain" 2>/dev/null
